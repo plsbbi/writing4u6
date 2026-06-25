@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáo viên tạo: Ms Lê Hằng English</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatEffect {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6b8dd6, #8e37d7);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+            color: #2d3748;
+        }
+
+        .patterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .pattern-item {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: floatEffect 8s ease-in-out infinite;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.3rem;
+            color: #4c51bf;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.15rem;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: #fffaf0;
+            border-left: 6px solid #dd6b20;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 6px 20px rgba(221, 107, 32, 0.1);
+        }
+
+        .warning-title {
+            font-weight: bold;
+            color: #dd6b20;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .warning-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .exercise-section {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 15px 25px;
+            border-radius: 16px;
+            margin: 35px 0 20px 0;
+            border-left: 6px solid #4c51bf;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .exercise-title {
+            color: #2d3748;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 22px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            border: 2px solid #fff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #edf2f7;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .btn-option {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-bottom: 5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px 20px;
+            font-size: 1.05rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-weight: 500;
+            color: #4a5568;
+            outline: none;
+        }
+
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-bottom-width: 7px;
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-option:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .btn-option.correct {
+            background-color: #f0fff4 !important;
+            border-color: #38a169 !important;
+            border-bottom-color: #22543d !important;
+            color: #22543d !important;
+            font-weight: bold;
+        }
+
+        .btn-option.wrong {
+            background-color: #fff5f5 !important;
+            border-color: #e53e3e !important;
+            border-bottom-color: #742a2a !important;
+            color: #742a2a !important;
+            font-weight: bold;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .explanation-box {
+            margin-top: 25px;
+            background: #f7fafc;
+            border: 2px dashed #4c51bf;
+            border-radius: 18px;
+            padding: 20px;
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .exp-section {
+            margin-bottom: 14px;
+        }
+        .exp-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-title {
+            font-weight: bold;
+            color: #4c51bf;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .exp-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4a5568;
+            padding-left: 15px;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-bottom: 6px solid #434190;
+            border-radius: 20px;
+            padding: 16px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 14px 30px rgba(102, 126, 234, 0.5);
+            border-bottom-width: 8px;
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .result-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            margin-top: 30px;
+            border: 4px solid #667eea;
+        }
+
+        .score-text {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #4c51bf;
+            margin-bottom: 15px;
+        }
+
+        .teacher-advice {
+            background: #ebf8ff;
+            border: 2px dashed #4299e1;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .teacher-avatar {
+            font-weight: bold;
+            color: #2b6cb0;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .advice-content {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #2d3748;
+            font-style: italic;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div class="patterns" id="patterns-container"></div>
+
+    <div class="container">
+        <header>
+            <h1>Giáo viên tạo: Ms Lê Hằng English</h1>
+            <p>🚀 Hệ Thống Ôn Tập Toàn Diện Cấu Trúc So Sánh & Sắp Xếp Hội Thoại Lớp 6-7 🚀</p>
+        </header>
+
+        <div class="warning-box">
+            <div class="warning-title">💡 HƯỚNG DẪN LÀM BÀI TỪ CÔ LÊ HẰNG</div>
+            <div class="warning-content">
+                Học trò ơi! Phần này tổng hợp các bài tập cực hay về cấu trúc so sánh hơn, so sánh không bằng và sắp xếp đoạn văn logic. Cô đã chuyển các câu tự luận thành dạng trắc nghiệm tương tác thông minh để các em làm bài và đối chiếu với <strong>khung phân tích ngữ pháp 4 bước</strong> của cô ngay lập tức nhé!
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-section">
+            <button class="btn-submit" onclick="submitQuiz()">🎯 NỘP BÀI XEM ĐÁNH GIÁ CHUYÊN MÔN 🎯</button>
+        </div>
+
+        <div id="result-card" class="result-card">
+            <h2>Kết Quả Toàn Diện</h2>
+            <div class="score-text" id="score-display">0/0</div>
+            <div class="teacher-advice">
+                <div class="teacher-avatar">👩‍🏫 Lời căn dặn sư phạm của cô Lê Hằng:</div>
+                <div class="advice-content" id="advice-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    osc.frequency.setValueAtTime(880.00, audioCtx.currentTime + 0.1); // A5
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(90, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                }
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.4);
+            } catch (e) { console.log(e); }
+        }
+
+        const quizData = [
+            // Exercise 15
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>the food / friendlier, / here / are / The people / better than/ other places/ in / and / is /.</i>",
+                options: [
+                    "The people here are friendlier, and the food is better than in other places.",
+                    "The food here is better than the people are friendlier in other places.",
+                    "The people are friendlier in other places and the food here is better.",
+                    "In other places the food is better than the people here are friendlier."
+                ],
+                correct: 0,
+                translation: "Người dân ở đây thân thiện hơn, và đồ ăn thì ngon hơn ở những nơi khác.",
+                details: {
+                    "A": "The people here are friendlier, and the food is better than in other places. (Cấu trúc song hành so sánh hơn chuẩn xác)",
+                    "B": "Sai ngữ pháp và làm biến đổi hoàn toàn nghĩa logic của câu.",
+                    "C": "Thiếu thành phần đối chiếu so sánh cụ thể cho vế đồ ăn.",
+                    "D": "Sắp xếp lộn xộn các vế chính phụ."
+                },
+                why_correct: "Câu gồm hai mệnh đề độc lập nối với nhau bằng liên từ 'and'. Mệnh đề một sử dụng tính từ ngắn so sánh hơn 'friendlier', mệnh đề hai sử dụng tính từ bất quy tắc so sánh hơn 'better than in other places'.",
+                why_wrong: "Các phương án khác sắp xếp sai vị trí chủ ngữ và thành phần đối so sánh làm câu mất tính mạch lạc."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>two things / my neighbourhood / However, / dislike / I / there are / about /.</i>",
+                options: [
+                    "However, there are two things I dislike about my neighbourhood.",
+                    "There are two things I dislike however about my neighbourhood.",
+                    "I dislike two things about my neighbourhood however there are.",
+                    "However, there are about my neighbourhood two things I dislike."
+                ],
+                correct: 0,
+                translation: "Tuy nhiên, có hai điều tôi không thích về khu dân cư của mình.",
+                details: {
+                    "A": "However, there are two things I dislike about my neighbourhood. (Trật tự trạng ngữ và mệnh đề quan hệ rút gọn chuẩn)",
+                    "B": "Vị trí của 'however' đặt sai nguyên tắc liên từ đầu câu.",
+                    "C": "Sai hoàn toàn cấu trúc tồn tại 'there are'.",
+                    "D": "Trạng ngữ chỉ nơi chốn xen giữa cấu trúc định lượng từ."
+                },
+                why_correct: "Trạng từ 'However' đứng đầu câu và ngăn cách bằng dấu phẩy. Cấu trúc 'there are + danh từ số nhiều' đi kèm mệnh đề quan hệ rút gọn 'I dislike about...'.",
+                why_wrong: "Các câu còn lại vi phạm quy tắc đặt trạng từ liên kết và phá vỡ cấu trúc cụm danh từ."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>like / many things / about / neighbourhood / There are/ I / my/.</i>",
+                options: [
+                    "There are many things I like about my neighbourhood.",
+                    "I like many things there are about my neighbourhood.",
+                    "About my neighbourhood there are many things I like.",
+                    "There are I like many things about my neighbourhood."
+                ],
+                correct: 0,
+                translation: "Có rất nhiều điều tôi thích về khu dân cư của mình.",
+                details: {
+                    "A": "There are many things I like about my neighbourhood. (Đúng cấu trúc There are + N + mệnh đề định ngữ)",
+                    "B": "Lỗi lặp hai động từ chính chia trực tiếp đứng kề nhau.",
+                    "C": "Đảo cụm giới từ lên đầu câu làm văn phong bị gượng gạo, không tự nhiên.",
+                    "D": "Sắp xếp sai chủ ngữ đại từ 'I' đứng ngay sau trợ động từ to be."
+                },
+                why_correct: "Mẫu câu bắt đầu bằng cấu trúc tồn tại 'There are' + danh từ số nhiều 'many things', theo sau là mệnh đề quan hệ lược bỏ đại từ quan thệ: 'that I like about my neighbourhood'.",
+                why_wrong: "Sắp xếp các câu khác làm đứt gãy mối liên kết giữa cụm danh từ bổ ngữ và động từ chính."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>in Ha Noi/ less delicious / The seafood / more expensive / is / that in Nha Trang/ and / than /.</i>",
+                options: [
+                    "The seafood in Ha Noi is less delicious and more expensive than that in Nha Trang.",
+                    "The seafood in Nha Trang is less delicious and more expensive than that in Ha Noi.",
+                    "The seafood is less delicious in Ha Noi and more expensive than that in Nha Trang.",
+                    "In Ha Noi the seafood is more expensive than that in Nha Trang less delicious."
+                ],
+                correct: 0,
+                translation: "Hải sản ở Hà Nội thì ít ngon hơn và đắt hơn hải sản ở Nha Trang.",
+                details: {
+                    "A": "The seafood in Ha Noi is less delicious and more expensive than that in Nha Trang. (So sánh hơn và so sánh kém song hành)",
+                    "B": "Sai thông tin đối chiếu thực tế của đề bài gốc.",
+                    "C": "Tách rời cụm trạng ngữ chỉ nơi chốn ra khỏi chủ ngữ chính.",
+                    "D": "Xếp cụm tính từ 'less delicious' ở cuối câu hoàn toàn vô nghĩa."
+                },
+                why_correct: "Chủ ngữ là 'The seafood in Ha Noi' đi kèm động từ to be 'is'. Hai cấu trúc tính từ dài so sánh hơn 'less delicious' và 'more expensive' kết nối bằng 'and' rồi dùng chung từ so sánh 'than that in Nha Trang' ('that' thế cho 'seafood').",
+                why_wrong: "Các câu khác đặt sai trạng từ so sánh và đại từ thay thế 'that' làm mất tính cân đối ngữ pháp."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>busy and crowded, / / and / The streets / quite polluted / are / is /. (Lưu ý bổ sung chủ ngữ 'the air')</i>",
+                options: [
+                    "The streets are busy and crowded, and the air is quite polluted.",
+                    "The air is busy and crowded, and the streets are quite polluted.",
+                    "The streets are quite polluted, and the air is busy and crowded.",
+                    "Busy and crowded are the streets, and quite polluted is the air."
+                ],
+                correct: 0,
+                translation: "Đường phố thì bận rộn và đông đúc, còn không khí thì khá là ô nhiễm.",
+                details: {
+                    "A": "The streets are busy and crowded, and the air is quite polluted. (Sắp xếp tính từ phù hợp logic danh từ)",
+                    "B": "Sai logic (không khí không thể đông đúc/đường phố không thể chứa khí ô nhiễm toàn diện).",
+                    "C": "Ghép sai tính từ với bản chất của thực thể chủ ngữ.",
+                    "D": "Cấu trúc đảo ngữ không phù hợp với văn phong giao tiếp thông thường."
+                },
+                why_correct: "Sắp xếp tính từ tương thích với danh từ theo logic thực tế: đường phố ('streets') đi với đông đúc ('busy and crowded'), không khí ('the air') đi với ô nhiễm ('quite polluted').",
+                why_wrong: "Râu ông nọ cắm cằm bà kia ở các đáp án nhiễu khiến câu bị phi lý về mặt ngữ nghĩa."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>Da Nang / noisier / The streets / than those in Hue / are / crowded / in / and / more /.</i>",
+                options: [
+                    "The streets in Da Nang are noisier and more crowded than those in Hue.",
+                    "The streets in Hue are noisier and more crowded than those in Da Nang.",
+                    "The streets are noisier in Da Nang and more crowded than those in Hue.",
+                    "In Da Nang the streets are more crowded than those in Hue noisier."
+                ],
+                correct: 0,
+                translation: "Đường phố ở Đà Nẵng thì ồn ào và đông đúc hơn đường phố ở Huế.",
+                details: {
+                    "A": "The streets in Da Nang are noisier and more crowded than those in Hue. (So sánh hơn song hành tính từ ngắn và dài)",
+                    "B": "Sai trật tự địa danh so sánh đối chiếu.",
+                    "C": "Trạng từ chỉ vị trí đặt sai vị trí bổ nghĩa cho chủ ngữ chính.",
+                    "D": "Cấu trúc so sánh bị phá vỡ hoàn toàn ở vế cuối."
+                },
+                why_correct: "Chủ ngữ 'The streets in Da Nang' đi với hệ động từ 'are'. Kết hợp song hành tính từ ngắn 'noisier' và tính từ dài 'more crowded' nối bằng 'and', theo sau là 'than those in Hue' ('those' thay cho 'the streets').",
+                why_wrong: "Sắp xếp của các câu khác làm mất liên kết song hành của liên từ 'and' đứng trước từ so sánh 'than'."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>going/ going/ by/ by/ car/ bicycle/ than/ is/ faster</i>",
+                options: [
+                    "Going by car is faster than going by bicycle.",
+                    "Going by bicycle is faster than going by car.",
+                    "By car going is faster than by bicycle going.",
+                    "Going is faster by car than going by bicycle."
+                ],
+                correct: 0,
+                translation: "Đi bằng ô tô thì nhanh hơn là đi bằng xe đạp.",
+                details: {
+                    "A": "Going by car is faster than going by bicycle. (Đúng thực tế logic tốc độ phương tiện và ngữ pháp)",
+                    "B": "Sai logic thực tế đời sống (xe đạp không thể chạy nhanh hơn ô tô).",
+                    "C": "Sai cấu trúc V-ing đứng đầu làm danh động từ.",
+                    "D": "Trật tự từ của trạng ngữ phương tiện bị phân tách sai."
+                },
+                why_correct: "Sử dụng danh động từ làm chủ ngữ 'Going by car'. Tính từ ngắn 'fast' thêm đuôi '-er' thành 'faster' kết hợp với từ so sánh 'than' tạo nên cấu trúc so sánh hơn chuẩn mực.",
+                why_wrong: "Phương án B vi phạm tính logic của đời sống thực tế; C và D vi phạm cấu trúc bổ ngữ phương tiện giao thông."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>street/ there/ is/ post office/ at/ corner/ a/ the/ of/ the</i>",
+                options: [
+                    "There is a post office at the corner of the street.",
+                    "There is the post office at a corner of the street.",
+                    "At the corner of the street there is post office a.",
+                    "There is a street at the corner of the post office."
+                ],
+                correct: 0,
+                translation: "Có một bưu điện nằm ở góc đường.",
+                details: {
+                    "A": "There is a post office at the corner of the street. (Cụm giới từ chỉ vị trí chính xác)",
+                    "B": "Dùng sai mạo từ xác định và mạo từ bất định.",
+                    "C": "Đặt sai vị trí mạo từ 'a' ra sau danh từ.",
+                    "D": "Ngược nghĩa logic (Góc của bưu điện không thể chứa cả con đường)."
+                },
+                why_correct: "Cấu trúc tồn tại số ít 'There is a + N'. Cụm giới từ cố định chỉ vị trí là 'at the corner of the street' (tại góc của con đường).",
+                why_wrong: "Phương án D đảo ngược vị trí hai danh từ làm cho ý nghĩa câu bị phi lý hoàn toàn."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>this/ we/ shall/ what/ do/ Saturday evening?</i>",
+                options: [
+                    "What shall we do this Saturday evening?",
+                    "What we shall do this Saturday evening?",
+                    "Shall we do what this Saturday evening?",
+                    "This Saturday evening what shall we do?"
+                ],
+                correct: 0,
+                translation: "Chúng ta sẽ làm gì vào tối Thứ Bảy tuần này nhỉ?",
+                details: {
+                    "A": "What shall we do this Saturday evening? (Trật tự câu hỏi Wh-word đảo ngữ chuẩn)",
+                    "B": "Thiếu đảo ngữ trợ động từ 'shall' lên trước chủ ngữ 'we'.",
+                    "C": "Đặt từ để hỏi 'What' ở giữa câu hỏi trực tiếp là sai quy tắc.",
+                    "D": "Trạng ngữ chỉ thời gian đặt đầu câu hỏi dạng này không tự nhiên."
+                },
+                why_correct: "Quy tắc câu hỏi từ để hỏi (Wh-question): Từ để hỏi 'What' đứng đầu + động từ khuyết thiếu 'shall' + chủ ngữ 'we' + động từ nguyên thể 'do' + trạng ngữ thời gian.",
+                why_wrong: "Các phương án nhiễu lỗi phổ biến nhất là quên đảo ngữ hoặc đặt sai vị trí từ để hỏi."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>in/ is/ suburbs/ Da Nang City/ my neighbourhood/ the/ of</i>",
+                options: [
+                    "My neighbourhood is in the suburbs of Da Nang City.",
+                    "Da Nang City is in the suburbs of my neighbourhood.",
+                    "My neighbourhood in the suburbs is of Da Nang City.",
+                    "In the suburbs of Da Nang City my neighbourhood is."
+                ],
+                correct: 0,
+                translation: "Khu dân cư của tớ nằm ở vùng ngoại ô của Thành phố Đà Nẵng.",
+                details: {
+                    "A": "My neighbourhood is in the suburbs of Da Nang City. (Cấu trúc danh từ và giới từ chỉ vị trí chuẩn)",
+                    "B": "Ngược logic (Một thành phố lớn không thể nằm trong ngoại ô của một khu phố nhỏ).",
+                    "C": "Ngắt cụm giới từ sai vị trí động từ to be.",
+                    "D": "Đảo ngữ sai cấu trúc khẳng định thông thường."
+                },
+                why_correct: "Chủ ngữ chính là cụm danh từ sở hữu 'My neighbourhood', động từ nối 'is', theo sau là cụm giới từ chỉ địa điểm 'in the suburbs of + tên thành phố'.",
+                why_wrong: "Phương án B bẫy học sinh dịch ngược nghĩa từ vĩ mô sang vi mô, vi phạm tính logic thực tế."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>me/ you/ can/ the/ to/ tell/ way/ Ben Thanh Market?</i>",
+                options: [
+                    "Can you tell me the way to Ben Thanh Market?",
+                    "Can me you tell the way to Ben Thanh Market?",
+                    "You can tell me the way to Ben Thanh Market?",
+                    "Can you tell the way to me Ben Thanh Market?"
+                ],
+                correct: 0,
+                translation: "Bạn có thể chỉ đường cho tôi đến Chợ Bến Thành được không?",
+                details: {
+                    "A": "Can you tell me the way to Ben Thanh Market? (Cấu trúc hỏi đường lịch sự mẫu mực)",
+                    "B": "Đặt đại từ tân ngữ 'me' sai vị trí giữa động từ khuyết thiếu và chủ ngữ.",
+                    "C": "Thiếu cấu trúc đảo ngữ của câu hỏi nghi vấn.",
+                    "D": "Đặt tân ngữ 'me' sai vị trí sau cụm từ 'the way to'."
+                },
+                why_correct: "Mẫu câu hỏi nhờ vả bắt đầu bằng động từ khuyết thiếu 'Can' + chủ ngữ 'you' + động từ 'tell' + tân ngữ 'me' + cụm danh từ 'the way to + địa điểm'.",
+                why_wrong: "Các câu khác vi phạm quy tắc sắp xếp vị trí đại từ tân ngữ gián tiếp và tân ngữ trực tiếp của động từ 'tell'."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>The / very / friendly / are / here / and / helpful / people /.</i>",
+                options: [
+                    "The people here are very friendly and helpful.",
+                    "The friendly people here are very helpful.",
+                    "The people are very friendly here and helpful.",
+                    "Here the people very friendly and helpful are."
+                ],
+                correct: 0,
+                translation: "Người dân ở đây rất thân thiện và hay giúp đỡ.",
+                details: {
+                    "A": "The people here are very friendly and helpful. (Sắp xếp trạng từ chỉ nơi chốn bổ ngữ chủ ngữ chuẩn)",
+                    "B": "Biến đổi tính từ thành định ngữ làm câu bị thiếu vị ngữ.",
+                    "C": "Tách rời cặp tính từ song hành nối bằng liên từ 'and'.",
+                    "D": "Động từ 'are' đẩy xuống cuối câu sai quy tắc câu khẳng định."
+                },
+                why_correct: "Cụm chủ ngữ 'The people here' (chữ 'here' đóng vai trò trạng từ bổ nghĩa cho danh từ đứng trước). Động từ to be 'are' đi với trạng từ chỉ mức độ 'very' và cặp tính từ 'friendly and helpful'.",
+                why_wrong: "Các phương án nhiễu vi phạm cấu trúc ngữ pháp vị trí của trạng từ nơi chốn rút gọn và trật tự tính từ sau to be."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>dinner? / we/ go/ shall/ to/ the/ after/ cinema</i>",
+                options: [
+                    "Shall we go to the cinema after dinner?",
+                    "Shall go we to the cinema after dinner?",
+                    "We shall go to the cinema after dinner?",
+                    "After dinner shall go to the cinema we?"
+                ],
+                correct: 0,
+                translation: "Chúng ta đi xem phim sau bữa tối nhé?",
+                details: {
+                    "A": "Shall we go to the cinema after dinner? (Câu đề nghị cấu trúc chuẩn)",
+                    "B": "Tách rời trợ động từ và chủ ngữ bằng động từ hành động chính.",
+                    "C": "Văn phong câu trần thuật mang dấu hỏi, không đúng cấu trúc gốc.",
+                    "D": "Đẩy chủ ngữ 'we' xuống cuối câu sai nguyên tắc ngữ pháp tiếng Anh."
+                },
+                why_correct: "Cấu trúc đề xuất gợi ý làm gì: 'Shall we + động từ nguyên thể (go to...)'. Cụm từ chỉ thời gian 'after dinner' đóng vai trò trạng ngữ đặt cuối câu.",
+                why_wrong: "Các câu còn lại đảo lộn vị trí của chủ ngữ 'we' đối với động từ chính và trợ động từ."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>is/ Ho Chi Minh City/ busy and crowded/ for/ too/ me</i>",
+                options: [
+                    "Ho Chi Minh City is too busy and crowded for me.",
+                    "Ho Chi Minh City too busy and crowded is for me.",
+                    "For me Ho Chi Minh City too busy and crowded is.",
+                    "Ho Chi Minh City is busy and crowded too for me."
+                ],
+                correct: 0,
+                translation: "Thành phố Hồ Chí Minh quá đông đúc và bận rộn đối với tôi.",
+                details: {
+                    "A": "Ho Chi Minh City is too busy and crowded for me. (Cấu trúc too + adj + for somebody chính xác)",
+                    "B": "Đặt cấu trúc 'too + adj' đứng trước động từ to be là sai vị trí.",
+                    "C": "Đặt sai động từ hệ từ 'is' xuống cuối câu.",
+                    "D": "Từ 'too' đặt sai chỗ (đặt sau adj mang nghĩa là 'cũng' chứ không phải 'quá')."
+                },
+                why_correct: "Sử dụng công thức quá... cho ai: 'S + to be + too + Adj + for somebody'. Ở đây tính từ là cặp từ đồng đẳng 'busy and crowded'.",
+                why_wrong: "Đặt sai vị trí từ chỉ mức độ 'too' dẫn đến câu bị sai ngữ pháp hoặc biến đổi lệch nghĩa mong muốn."
+            },
+            {
+                ex: "Exercise 15: Rearrange the words and phrases to make meaningful sentences.",
+                question: "Chọn câu viết đúng trật tự từ: <br><i>It’s / because / big supermarket / very convenient / there is a / near my house /.</i>",
+                options: [
+                    "It's very convenient because there is a big supermarket near my house.",
+                    "Because there is a big supermarket near my house it's very convenient.",
+                    "It's a big supermarket near my house because there is very convenient.",
+                    "Near my house there is a big supermarket because it's very convenient."
+                ],
+                correct: 0,
+                translation: "Nó rất thuận tiện bởi vì có một siêu thị lớn ở gần nhà tôi.",
+                details: {
+                    "A": "It's very convenient because there is a big supermarket near my house. (Mệnh đề chỉ nguyên nhân kết quả logic)",
+                    "B": "Nếu đảo 'Because' lên đầu câu thì giữa hai mệnh đề bắt buộc phải có dấu phẩy (đề bài không cho dấu phẩy giữa câu).",
+                    "C": "Sắp xếp đảo lộn gây mất tính mạch lạc ngữ nghĩa.",
+                    "D": "Ngược logic nhân quả (Có siêu thị không phải là vì nó thuận tiện)."
+                },
+                why_correct: "Mệnh đề chính nêu kết quả 'It's very convenient' + liên từ chỉ lý do 'because' + mệnh đề nguyên nhân có cấu trúc tồn tại 'there is a big supermarket near my house'.",
+                why_wrong: "Phương án B sai quy tắc sử dụng dấu câu bổ trợ liên từ. Phương án D bị ngược hoàn toàn mệnh đề nhân quả."
+            },
+
+            // Exercise 16
+            {
+                ex: "Exercise 16: Write the full sentences use the words given.",
+                question: "Dựng câu hoàn chỉnh: <br><i>people/ your/ city/ friendly/ and/ open/ than/ many/ other/ place.</i>",
+                options: [
+                    "The people in your city are friendlier than those in many other places.",
+                    "People your city are more friendly and open than many other place.",
+                    "The people of your city is friendlier and opener than many other places.",
+                    "The people in your city are friendlier and more open than those in many other places."
+                ],
+                correct: 3,
+                translation: "Người dân ở thành phố của bạn thân thiện và cởi mở hơn người dân ở nhiều nơi khác.",
+                details: {
+                    "A": "Thiếu mất tính từ 'open' của từ gợi ý gốc.",
+                    "B": "Chia thiếu giới từ và sai danh từ số nhiều 'places'.",
+                    "C": "Sai động từ to be chia số ít 'is' bổ nghĩa cho 'people' và sai dạng so sánh của 'open'.",
+                    "D": "The people in your city are friendlier and more open than those in many other places. (Chuẩn chỉnh ngữ pháp so sánh hơn và danh từ đại diện 'those')"
+                },
+                why_correct: "Chủ ngữ số nhiều 'The people' cần giới từ 'in' + động từ to be 'are'. Tính từ ngắn 'friendly' chuyển thành 'friendlier', tính từ dài 'open' chuyển thành 'more open'. Đại từ 'those' dùng để thay thế tránh lặp từ 'people'.",
+                why_wrong: "Các câu khác chia sai dạng thức so sánh của tính từ dài 'open' (không có chữ opener) hoặc sai hòa hợp chủ vị to be."
+            },
+            {
+                ex: "Exercise 16: Write the full sentences use the words given.",
+                question: "Dựng câu hoàn chỉnh: <br><i>one/ thing/ not like/ new neighbourhood/ that/ it/ very/ noisy/.</i>",
+                options: [
+                    "One thing I don't like about my new neighbourhood is that it is very noisy.",
+                    "One thing not like new neighbourhood is that it very noisy.",
+                    "One thing I am not liking new neighbourhood that it is very noisy.",
+                    "One thing to not like about new neighbourhood that is very noisy."
+                ],
+                correct: 0,
+                translation: "Một điều tôi không thích về khu dân cư mới của mình là nó rất ồn ào.",
+                details: {
+                    "A": "One thing I don't like about my new neighbourhood is that it is very noisy. (Cấu trúc mệnh đề làm chủ từ hoàn chỉnh)",
+                    "B": "Thiếu chủ ngữ 'I', thiếu trợ động từ 'don't' và động từ 'is'.",
+                    "C": "Động từ trạng thái 'like' không chia ở thì hiện tại tiếp diễn.",
+                    "D": "Sai cấu trúc ngữ pháp liên kết mệnh đề 'is that'."
+                },
+                why_correct: "Cấu trúc chuẩn: 'One thing + mệnh đề quan hệ rút gọn (I don't like about my new neighbourhood) + động từ chính (is) + mệnh đề danh từ bổ ngữ (that it is very noisy)'.",
+                why_wrong: "Thiếu các mạo từ sở hữu và viết sai ngữ pháp của động từ chỉ cảm xúc hệ tri giác 'like'."
+            },
+            {
+                ex: "Exercise 16: Write the full sentences use the words given.",
+                question: "Dựng câu hoàn chỉnh: <br><i>weather/ here/ hot/ and/ dry/ than/ your/ country/?</i>",
+                options: [
+                    "Is the weather here hotter and drier than that in your country?",
+                    "The weather here is hotter and drier than your country?",
+                    "Does the weather here hotter and dryer than your country?",
+                    "Is weather here more hot and dry than that in your country?"
+                ],
+                correct: 0,
+                translation: "Thời tiết ở đây có nóng hơn và khô hơn thời tiết ở đất nước của bạn không?",
+                details: {
+                    "A": "Is the weather here hotter and drier than that in your country? (Câu hỏi so sánh hơn kèm đại từ thay thế 'that')",
+                    "B": "Thiếu đảo ngữ to be lên đầu câu hỏi và lỗi so sánh khập khiễng (thời tiết không thể so sánh trực tiếp với đất nước).",
+                    "C": "Dùng sai trợ động từ 'Does' cho tính từ.",
+                    "D": "Biến đổi sai quy tắc tính từ ngắn 'hot' và 'dry'."
+                },
+                why_correct: "Đây là câu hỏi nghi vấn Yes/No nên đưa 'Is' lên đầu câu. 'Hot' thành 'hotter' (gấp đôi phụ âm t), 'dry' tận cùng bằng 'y' đổi thành 'i' rồi thêm '-er' thành 'drier'. Phải dùng cụm 'than that in your country' để 'that' thay thế cho 'the weather'.",
+                why_wrong: "Phương án B dính lỗi kinh điển trong tiếng Anh là so sánh khập khiễng (so sánh thời tiết của một nơi với cả một quốc gia diện tích)."
+            },
+            {
+                ex: "Exercise 16: Write the full sentences use the words given.",
+                question: "Dựng câu hoàn chỉnh: <br><i>one/ good/ things/ live/ neighbourhood/ that/ food/ cheap/.</i>",
+                options: [
+                    "One of the good things about living in my neighbourhood is that the food is very cheap.",
+                    "One good things about live in neighbourhood is that food cheap.",
+                    "One of good things to live in my neighbourhood is that food is cheap.",
+                    "One of the good things living in neighbourhood that food is cheap."
+                ],
+                correct: 0,
+                translation: "Một trong những điều tốt đẹp khi sống ở khu dân cư của tôi là đồ ăn rất rẻ.",
+                details: {
+                    "A": "One of the good things about living in my neighbourhood is that the food is very cheap. (Cấu trúc 'One of the + N số nhiều' chính xác)",
+                    "B": "Thiếu cụm giới từ cấu trúc 'One of the' và chia sai danh động từ sau giới từ.",
+                    "C": "Dùng sai cụm từ liên kết hành động 'to live' thay vì danh động từ chỉ trải nghiệm.",
+                    "D": "Thiếu động từ liên kết hệ từ 'is' đứng trước mệnh đề liên từ 'that'."
+                },
+                why_correct: "Công thức mẫu: 'One of the + danh từ số nhiều'. Sau giới từ 'about' động từ phải thêm đuôi -ing ('living'). Động từ chính của câu chia theo chủ ngữ số ít 'One' nên dùng 'is'.",
+                why_wrong: "Các câu nhiễu thiếu hụt các mạo từ cấu trúc bắt buộc như 'of the' hoặc chia sai dạng số nhiều của từ 'things'."
+            },
+            {
+                ex: "Exercise 16: Write the full sentences use the words given.",
+                question: "Dựng câu hoàn chỉnh: <br><i>there/ be/ many/ new/ shop/ near/ here/ so/ streets/ busy/ day/.</i>",
+                options: [
+                    "There are many new shops near here so the streets are busy during the day.",
+                    "There is many new shops near here so streets are busy day.",
+                    "There be many new shops near here so the streets busy during day.",
+                    "There are many new shop near here so the streets are busy at day."
+                ],
+                correct: 0,
+                translation: "Có rất nhiều cửa hàng mới ở gần đây vì vậy đường phố rất bận rộn suốt cả ngày.",
+                details: {
+                    "A": "There are many new shops near here so the streets are busy during the day. (Hòa hợp chủ vị và trạng ngữ thời gian chuẩn)",
+                    "B": "Dùng sai to be số ít 'is' cho danh từ số nhiều 'shops'.",
+                    "C": "Giữ nguyên động từ mẫu 'be' và thiếu to be ở mệnh đề thứ hai.",
+                    "D": "Từ 'shop' thiếu đuôi danh từ số nhiều số đếm 'many'."
+                },
+                why_correct: "Cấu trúc 'There are' đi với danh từ số nhiều 'many new shops'. Sau liên từ chỉ kết quả 'so', mệnh đề tiếp theo cần có đầy đủ chủ ngữ và động từ 'the streets are busy'. Cụm từ chỉ thời gian toàn vẹn là 'during the day'.",
+                why_wrong: "Lỗi sai phổ biến ở câu nhiễu là không chia số nhiều cho danh từ đếm được sau từ chỉ số lượng nhiều 'many'."
+            },
+
+            // Exercise 17
+            {
+                ex: "Exercise 17: For each question, complete the second sentence so that it means the same as the first.",
+                question: "Viết lại câu sao cho nghĩa không đổi: <br><i>Life is more convenient in the city centre than in the suburbs. (Sử dụng từ trong ngoặc: <b>less</b>)</i>",
+                options: [
+                    "Life in the suburbs is less convenient than in the city centre.",
+                    "It is less convenient to live in the city centre than in the suburbs.",
+                    "Life is less convenient in the city centre than in the suburbs.",
+                    "The suburbs is less convenient life than the city centre."
+                ],
+                correct: 0,
+                translation: "Cuộc sống ở vùng ngoại ô thì ít thuận tiện hơn ở trung tâm thành phố.",
+                details: {
+                    "A": "Life in the suburbs is less convenient than in the city centre. (Đổi ngược chủ ngữ kết hợp so sánh kém chuẩn)",
+                    "B": "Viết lại câu bị ngược hoàn toàn nghĩa gốc của đề bài.",
+                    "C": "Giữ nguyên vị trí chủ ngữ khiến câu bị đổi nghĩa ngược hoàn toàn.",
+                    "D": "Cấu trúc sắp xếp từ bị sai ngữ pháp nghiêm trọng."
+                },
+                why_correct: "Đề bài cho: 'Trung tâm thành phố thuận tiện hơn ngoại ô'. Khi viết lại bằng từ 'less' (ít hơn), ta phải đảo chủ ngữ 'Life in the suburbs' lên đầu để giữ nguyên nghĩa gốc của câu.",
+                why_wrong: "Các phương án khác hoặc là làm đảo lộn nghĩa gốc (biến thành trung tâm thành phố ít thuận tiện hơn) hoặc sai trật tự danh từ."
+            },
+            {
+                ex: "Exercise 17: For each question, complete the second sentence so that it means the same as the first.",
+                question: "Viết lại câu sao cho nghĩa không đổi: <br><i>Their neighbourhood is not as clean as my neighbourhood. (Sử dụng từ trong ngoặc: <b>polluted</b>)</i>",
+                options: [
+                    "Their neighbourhood is more polluted than mine.",
+                    "My neighbourhood is more polluted than their neighbourhood.",
+                    "Their neighbourhood is as polluted as mine.",
+                    "Their neighbourhood is less polluted than mine."
+                ],
+                correct: 0,
+                translation: "Khu dân cư của họ thì ô nhiễm hơn khu dân cư của tôi.",
+                details: {
+                    "A": "Their neighbourhood is more polluted than mine. (Sử dụng tính từ trái nghĩa và đại từ sở hữu chính xác)",
+                    "B": "Bị ngược nghĩa (Khu của tôi sạch hơn chứ không phải ô nhiễm hơn).",
+                    "C": "Biến đổi câu thành so sánh bằng là sai nghĩa.",
+                    "D": "Sử dụng 'less polluted' làm câu bị trái ngược nghĩa hoàn toàn."
+                },
+                why_correct: "Đề bài: 'Khu của họ không sạch bằng khu của tôi' nghĩa là khu của họ bẩn/ô nhiễm hơn. Ta dùng tính từ trái nghĩa đề bài yêu cầu là 'polluted' chuyển sang dạng so sánh hơn 'more polluted than mine' ('mine' = my neighbourhood).",
+                why_wrong: "Phương án B bị ngược đối tượng. C và D dùng sai dạng trạng từ so sánh làm lệch nghĩa."
+            },
+            {
+                ex: "Exercise 17: For each question, complete the second sentence so that it means the same as the first.",
+                question: "Viết lại câu sao cho nghĩa không đổi: <br><i>There are more high-rise buildings in Shanghai than in Ha Noi. (Sử dụng từ trong ngoặc: <b>modern</b>)</i>",
+                options: [
+                    "Shanghai is more modern than Ha Noi.",
+                    "Ha Noi is more modern than Shanghai.",
+                    "Shanghai has less high-rise buildings than Ha Noi.",
+                    "Ha Noi is as modern as Shanghai."
+                ],
+                correct: 0,
+                translation: "Thượng Hải thì hiện đại hơn Hà Nội.",
+                details: {
+                    "A": "Shanghai is more modern than Ha Noi. (Chuyển đổi từ số lượng tòa nhà sang tính chất đô thị chuẩn)",
+                    "B": "Ngược nghĩa hoàn toàn với thực trạng đề bài đưa ra.",
+                    "C": "Dùng sai từ định lượng 'less' cho danh từ đếm được số nhiều.",
+                    "D": "Dùng cấu trúc so sánh bằng là sai bản chất so sánh hơn của đề."
+                },
+                why_correct: "Đề bài: 'Có nhiều tòa nhà cao tầng ở Thượng Hải hơn Hà Nội'. Nhiều nhà cao tầng đồng nghĩa với việc thành phố đó hiện đại hơn. Ta viết câu so sánh tính từ dài: 'Shanghai is more modern than Ha Noi'.",
+                why_wrong: "Phương án B đảo sai chủ từ. Phương án C vi phạm lỗi ngữ pháp định lượng danh từ đếm được."
+            },
+            {
+                ex: "Exercise 17: For each question, complete the second sentence so that it means the same as the first.",
+                question: "Viết lại câu sao cho nghĩa không đổi: <br><i>I like my neighbourhood most because other places are not as peaceful. (Sử dụng từ trong ngoặc: <b>as</b>)</i>",
+                options: [
+                    "No other place is as peaceful as my neighbourhood.",
+                    "Other places are as peaceful as my neighbourhood.",
+                    "My neighbourhood is not as peaceful as other places.",
+                    "No other place is more peaceful as my neighbourhood."
+                ],
+                correct: 0,
+                translation: "Không có nơi nào khác yên bình bằng khu dân cư của tôi.",
+                details: {
+                    "A": "No other place is as peaceful as my neighbourhood. (Chuyển đổi từ so sánh nhất sang so sánh bằng thể phủ định tuyệt đối)",
+                    "B": "Sai nghĩa câu (biến các nơi khác yên bình bằng khu của tôi, mất nghĩa thích nhất).",
+                    "C": "Đảo ngược đối tượng cấu trúc làm sai lệch nghĩa gốc.",
+                    "D": "Sai công thức (không có dạng kết hợp giữa 'more' và 'as')."
+                },
+                why_correct: "Đề bài dùng so sánh nhất 'like... most' vì các nơi khác không yên bình bằng. Viết lại dùng cấu trúc so sánh bằng thể phủ định bắt đầu bằng chủ từ phủ định: 'No other place is as + adj + as + N'.",
+                why_wrong: "Phương án D bị lỗi kết hợp lai tạp giữa công thức so sánh hơn và so sánh bằng."
+            },
+            {
+                ex: "Exercise 17: For each question, complete the second sentence so that it means the same as the first.",
+                question: "Viết lại câu sao cho nghĩa không đổi: <br><i>Cua Lo is closer to Ha Noi than Hue. (Sử dụng từ trong ngoặc: <b>far</b>)</i>",
+                options: [
+                    "Hue is farther / further from Ha Noi than Cua Lo.",
+                    "Ha Noi is farther from Hue than Cua Lo.",
+                    "Hue is closer to Ha Noi than Cua Lo.",
+                    "Cua Lo is farther from Ha Noi than Hue."
+                ],
+                correct: 0,
+                translation: "Huế thì xa Hà Nội hơn là Cửa Lò.",
+                details: {
+                    "A": "Hue is farther / further from Ha Noi than Cua Lo. (Sử dụng tính từ bất quy tắc so sánh khoảng cách chuẩn)",
+                    "B": "Sắp xếp sai vị trí hệ tâm điểm khoảng cách giữa các địa danh.",
+                    "C": "Giữ nguyên tính từ 'closer' không dùng tính từ 'far' đề bài yêu cầu.",
+                    "D": "Làm câu bị ngược nghĩa hoàn toàn so với thực tế đề bài cho."
+                },
+                why_correct: "Đề bài: 'Cửa Lò gần Hà Nội hơn Huế'. Viết lại với từ 'far' (xa), ta phải đưa 'Hue' lên làm chủ ngữ: 'Hue is farther/further from Ha Noi than Cua Lo'. Lưu ý giới từ đi với 'far' là 'from', còn 'close' là 'to'.",
+                why_wrong: "Các câu khác dính lỗi dùng sai giới từ bổ ngữ của tính từ hoặc làm đảo lộn khoảng cách địa lý."
+            }
+        ];
+
+        // Append remaining exercises programmatically for efficiency
+        const extraData = [
+            // Exercise 18
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>The road systems in developed countries are much better... (bad)</i>",
+                options: [
+                    "The road systems in developing countries are worse than those in developed ones.",
+                    "The road systems in developed countries are worse than developing countries.",
+                    "The road systems in developing countries are badder than developed countries."
+                ],
+                correct: 0,
+                why_correct: "Tính từ 'better' chuyển sang dạng trái nghĩa so sánh hơn là 'worse' (bất quy tắc của bad). Sử dụng 'those' để tránh lặp từ 'road systems'.",
+                translation: "Hệ thống đường giao thông ở các nước đang phát triển thì tồi tệ hơn ở các nước phát triển.",
+                details: {"A": "Đúng cấu trúc", "B": "Sai nghĩa", "C": "Sai từ baddest/badder"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>Hotel room costs $20. Guesthouse room costs $15. (cheap)</i>",
+                options: [
+                    "A guesthouse room is cheaper than a hotel room.",
+                    "A hotel room is cheaper than a guesthouse room.",
+                    "A guesthouse room is more cheap than a hotel room."
+                ],
+                correct: 0,
+                why_correct: "Giá $15 rẻ hơn $20. Tính từ ngắn 'cheap' thêm '-er' thành 'cheaper'.",
+                translation: "Một phòng nhà nghỉ thì rẻ hơn một phòng khách sạn.",
+                details: {"A": "Đúng logic giá tiền", "B": "Ngược giá tiền", "C": "Sai ngữ pháp more cheap"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>Martin's house is $100,000. Henry's house is $150,000. (expensive)</i>",
+                options: [
+                    "Henry's house is more expensive than Martin's house.",
+                    "Martin's house is more expensive than Henry's house.",
+                    "Henry's house is expensiver than Martin's house."
+                ],
+                correct: 0,
+                why_correct: "$150,000 lớn hơn $100,000 nên nhà Henry đắt hơn. 'Expensive' là tính từ dài nên dùng 'more expensive'.",
+                translation: "Nhà của Henry thì đắt hơn nhà của Martin.",
+                details: {"A": "Hoàn hảo", "B": "Sai giá tiền", "C": "Không có từ expensiver"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>This valley is 300m deep. That valley is 310m deep. (deep)</i>",
+                options: [
+                    "That valley is deeper than this valley.",
+                    "This valley is deeper than that valley.",
+                    "That valley is more deep than this valley."
+                ],
+                correct: 0,
+                why_correct: "310m sâu hơn 300m. Tính từ ngắn 'deep' thêm đuôi '-er'.",
+                translation: "Thung lũng kia sâu hơn thung lũng này.",
+                details: {"A": "Đúng kích thước", "B": "Sai kích thước", "C": "Sai cấu trúc tính từ ngắn"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>This square is 7,500m2. That square is 7,000m2. (big)</i>",
+                options: [
+                    "This square is bigger than that square.",
+                    "That square is bigger than this square.",
+                    "This square is more big than that square."
+                ],
+                correct: 0,
+                why_correct: "7,500m2 lớn hơn 7,000m2. Nhân đôi chữ g trước khi thêm đuôi: 'bigger'.",
+                translation: "Quảng trường này lớn hơn quảng trường kia.",
+                details: {"A": "Chính xác", "B": "Sai diện tích", "C": "Sai quy tắc gấp đôi phụ âm"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>Her mother is 37 years old. Her father is 38 years old. (old)</i>",
+                options: [
+                    "Her father is older than her mother.",
+                    "Her mother is older than her father.",
+                    "Her father is more old than her mother."
+                ],
+                correct: 0,
+                why_correct: "38 tuổi lớn hơn 37 tuổi nên bố lớn tuổi hơn mẹ.",
+                translation: "Bố của cô ấy thì lớn tuổi hơn mẹ của cô ấy.",
+                details: {"A": "Đúng logic tuổi", "B": "Sai lệch số tuổi", "C": "Sai công thức 'old'"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>Our building has 33 floors. Their building has 15 floors. (tall)</i>",
+                options: [
+                    "Our building is taller than their building.",
+                    "Their building is taller than our building.",
+                    "Our building is more tall than their building."
+                ],
+                correct: 0,
+                why_correct: "33 tầng cao hơn 15 tầng. 'Tall' chuyển thành 'taller'.",
+                translation: "Tòa nhà của chúng tôi thì cao hơn tòa nhà của họ.",
+                details: {"A": "Đúng số tầng", "B": "Ngược chiều cao", "C": "Sai ngữ pháp tính từ"}
+            },
+            {
+                ex: "Exercise 18: Combine the two sentences using comparative adjective in brackets",
+                question: "Kết hợp câu: <i>My house is 3km from school. His house is 5km from school. (far)</i>",
+                options: [
+                    "His house is further/farther from school than my house.",
+                    "My house is farther from school than his house.",
+                    "His house is more far from school than my house."
+                ],
+                correct: 0,
+                why_correct: "5km xa hơn 3km. Tính từ 'far' biến đổi đặc biệt thành 'farther' hoặc 'further'.",
+                translation: "Nhà của cậu ấy thì xa trường học hơn nhà của tớ.",
+                details: {"A": "Chuẩn", "B": "Sai khoảng cách số học", "C": "Không dùng more far"}
+            },
+
+            // Exercise 19
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>Hoa is taller than Chau.</i>",
+                options: [
+                    "Chau is shorter than Hoa.",
+                    "Chau is taller than Hoa.",
+                    "Hoa is shorter than Chau."
+                ],
+                correct: 0,
+                why_correct: "Trái nghĩa của 'taller' (cao hơn) là 'shorter' (ngắn/thấp hơn).",
+                translation: "Châu thì thấp hơn Hoa.",
+                details: {"A": "Chuẩn xác", "B": "Sai nghĩa", "C": "Mâu thuẫn đề"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The museum is bigger than the art gallery.</i>",
+                options: [
+                    "The art gallery is smaller than the museum.",
+                    "The art gallery is bigger than the museum.",
+                    "The museum is smaller than the art gallery."
+                ],
+                correct: 0,
+                why_correct: "Bảo tàng lớn hơn phòng triển lãm đồng nghĩa phòng triển lãm nhỏ hơn ('smaller than').",
+                translation: "Phòng triển lãm nghệ thuật thì nhỏ hơn bảo tàng.",
+                details: {"A": "Đúng", "B": "Sai lệch", "C": "Đổi vị trí vô lý"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The market is older than the shopping centre.</i>",
+                options: [
+                    "The shopping centre is more modern than the market.",
+                    "The shopping centre is older than the market.",
+                    "The market is more modern than the shopping centre."
+                ],
+                correct: 0,
+                why_correct: "Chợ cổ kính hơn trung tâm mua sắm tức là trung tâm mua sắm hiện đại hơn ('more modern than').",
+                translation: "Trung tâm mua sắm thì hiện đại hơn khu chợ.",
+                details: {"A": "Rất tốt", "B": "Sai bản chất", "C": "Sai thực tế đề"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The food here is worse than my cooking.</i>",
+                options: [
+                    "My cooking is better than the food here.",
+                    "My cooking is worse than the food here.",
+                    "The food here is better than my cooking."
+                ],
+                correct: 0,
+                why_correct: "Đồ ăn ở đây tệ hơn tôi nấu tức là tôi nấu ngon hơn ('better than').",
+                translation: "Kỹ năng nấu ăn của tôi tốt hơn đồ ăn ở đây.",
+                details: {"A": "Đúng", "B": "Sai", "C": "Ngược"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>My computer is newer than my mobile phone.</i>",
+                options: [
+                    "My mobile phone is older than my computer.",
+                    "My mobile phone is newer than my computer.",
+                    "My computer is older than my mobile phone."
+                ],
+                correct: 0,
+                why_correct: "Máy tính mới hơn điện thoại nghĩa là điện thoại cũ hơn ('older than').",
+                translation: "Điện thoại di động của tôi cũ hơn máy tính của tôi.",
+                details: {"A": "Đúng", "B": "Sai", "C": "Ngược"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>A town house is more modern than a country house.</i>",
+                options: [
+                    "A country house is older/less modern than a town house.",
+                    "A country house is more modern than a town house.",
+                    "A town house is older than a country house."
+                ],
+                correct: 0,
+                why_correct: "Nhà phố hiện đại hơn nhà quê đồng nghĩa nhà quê ít hiện đại hoặc cổ kính hơn.",
+                translation: "Một ngôi nhà ở nông thôn thì cổ kính hơn một ngôi nhà ở thành phố.",
+                details: {"A": "Đúng", "B": "Sai", "C": "Ngược"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The streets in Ha Noi are noisier than those in Hoi An.</i>",
+                options: [
+                    "The streets in Hoi An are quieter than those in Ha Noi.",
+                    "The streets in Hoi An are noisier than those in Ha Noi.",
+                    "The streets in Ha Noi are calmer than those in Hoi An."
+                ],
+                correct: 0,
+                why_correct: "Trái nghĩa với ồn ào ('noisier') là yên tĩnh hơn ('quieter than').",
+                translation: "Đường phố ở Hội An thì yên tĩnh hơn đường phố ở Hà Nội.",
+                details: {"A": "Chính xác", "B": "Sai", "C": "Lệch"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>Could you show me the way to the post office?</i>",
+                options: [
+                    "Could you tell me how to get to the post office?",
+                    "Could you show me how to buying the post office?",
+                    "How can you show me the way post office?"
+                ],
+                correct: 0,
+                why_correct: "Cấu trúc đồng nghĩa chỉ đường: 'show/tell someone the way to...' bằng với 'tell someone how to get to...'.",
+                translation: "Bạn có thể nói cho tôi biết làm thế nào để đi đến bưu điện không?",
+                details: {"A": "Chuẩn", "B": "Sai nghĩa từ buy", "C": "Sai cấu trúc"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The cathedral is in front of the art gallery.</i>",
+                options: [
+                    "The art gallery is behind the cathedral.",
+                    "The art gallery is next to the cathedral.",
+                    "The cathedral is behind the art gallery."
+                ],
+                correct: 0,
+                why_correct: "Giới từ trái nghĩa: 'in front of' (phía trước) đối nghịch với 'behind' (phía sau).",
+                translation: "Phòng triển lãm nghệ thuật nằm ở phía sau nhà thờ lớn.",
+                details: {"A": "Đúng giới từ", "B": "Sai vị trí", "C": "Bị đảo lộn vật thể"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>Is there a square in your neighbourhood?</i>",
+                options: [
+                    "Does your neighbourhood have a square?",
+                    "Do your neighbourhood has a square?",
+                    "Is your neighbourhood have a square?"
+                ],
+                correct: 0,
+                why_correct: "Chuyển đổi cấu trúc tồn tại 'Is there a...?' sang cấu trúc sở hữu sở thuộc 'Does + S + have...?'.",
+                translation: "Khu dân cư của bạn có quảng trường không?",
+                details: {"A": "Đúng ngữ pháp trợ động từ", "B": "Sai chia has", "C": "Sai to be đi với động từ thường"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The Blue hotel is cheaper than the Green Hotel.</i>",
+                options: [
+                    "The Green Hotel is more expensive than the Blue Hotel.",
+                    "The Green Hotel is cheaper than the Blue Hotel.",
+                    "The Blue Hotel is more expensive than the Green Hotel."
+                ],
+                correct: 0,
+                why_correct: "Khách sạn Xanh đắt hơn khách sạn Xanh Dương vì Xanh Dương rẻ hơn.",
+                translation: "Khách sạn Xanh thì đắt tiền hơn khách sạn Xanh Dương.",
+                details: {"A": "Đúng", "B": "Sai", "C": "Ngược"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>The square in Hoi An is smaller than the square in Ha Noi.</i>",
+                options: [
+                    "The square in Ha Noi is bigger / larger than the square in Hoi An.",
+                    "The square in Hoi An is larger than the square in Ha Noi.",
+                    "The square in Ha Noi is small than the square in Hoi An."
+                ],
+                correct: 0,
+                why_correct: "Nhỏ hơn đối nghịch với lớn hơn ('bigger/larger than').",
+                translation: "Quảng trường ở Hà Nội thì lớn hơn quảng trường ở Hội An.",
+                details: {"A": "Chuẩn", "B": "Sai nghĩa", "C": "Sai dạng so sánh"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>Let's go out and have an ice-cream!</i>",
+                options: [
+                    "Shall we go out and have an ice-cream?",
+                    "How about go out and have an ice-cream?",
+                    "Why don't we going out and have an ice-cream?"
+                ],
+                correct: 0,
+                why_correct: "Cấu trúc rủ rê đồng nghĩa: 'Let's + V' tương đương cấu trúc câu hỏi 'Shall we + V?'.",
+                translation: "Chúng ta ra ngoài và ăn kem nhé?",
+                details: {"A": "Chuẩn xác", "B": "Thiếu V-ing sau How about", "C": "Sai dạng V-ing sau Why don't we"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>Can you tell us the way to the bus stop?</i>",
+                options: [
+                    "How can I/we get to the bus stop?",
+                    "What is the way bus stop?",
+                    "Could you telling me the way to bus stop?"
+                ],
+                correct: 0,
+                why_correct: "Mẫu câu hỏi đường dùng từ nghi vấn 'How can I/we get to + địa điểm?' thay thế hoàn hảo cho 'tell the way to'.",
+                translation: "Làm thế nào để tôi có thể đi đến trạm dừng xe buýt?",
+                details: {"A": "Chính xác", "B": "Thiếu giới từ", "C": "Sai ngữ pháp đuôi -ing"}
+            },
+            {
+                ex: "Exercise 19: Rewrite each sentence so that it is closest in meaning.",
+                question: "Viết lại câu: <i>Our neighbourhood is quieter than your neighbourhood.</i>",
+                options: [
+                    "Your neighbourhood is noisier than our neighbourhood.",
+                    "Your neighbourhood is quieter than our neighbourhood.",
+                    "Our neighbourhood is more noisy than your neighbourhood."
+                ],
+                correct: 0,
+                why_correct: "Khu của chúng tôi yên tĩnh hơn tức là khu của bạn ồn ào hơn ('noisier than').",
+                translation: "Khu dân cư của bạn thì ồn ào hơn khu dân cư của chúng tôi.",
+                details: {"A": "Rất tốt", "B": "Sai", "C": "Mâu thuẫn đề"}
+            },
+
+            // Exercise 20
+            {
+                ex: "Exercise 20: Arrangement of the sentences to make a meaningful paragraph/letter.",
+                question: "❶ Sắp xếp các câu thành bức thư hợp lý:<br>Dear Brian...<br>a. We can play football...<br>b. I hope you're doing well.<br>c. How are you?<br>d. I hope you can come!<br>e. I'm writing to invite you...<br>f. After that, we can just hang out...",
+                options: [
+                    "c - b - e - a - f - d",
+                    "b - c - a - e - f - d",
+                    "e - a - f - d - b - c",
+                    "c - b - e - f - a - d"
+                ],
+                correct: 0,
+                why_correct: "Tiến trình viết thư chuẩn: Hỏi thăm sức khỏe (c, b) -> Nêu lý do viết thư rủ rê (e) -> Liệt kê hoạt động đầu tiên (a) -> Hoạt động nối tiếp theo thời gian (f) -> Lời chúc mong đợi kết thư (d).",
+                translation: "Thứ tự bức thư hoàn chỉnh là c - b - e - a - f - d.",
+                details: {"A": "Đúng tiến trình văn bản", "B": "Sai thứ tự mở đầu", "C": "Đẩy lý do lên đầu làm mất lịch sự", "D": "Sai logic thời gian hoạt động"}
+            },
+            {
+                ex: "Exercise 20: Arrangement of the sentences to make a meaningful paragraph/letter.",
+                question: "❷ Sắp xếp các câu thành đoạn văn giới thiệu cửa hàng thể thao:<br>a. The staff are also...<br>b. The sports shop in my neighborhood is...<br>c. You can always find...<br>d. I think it's great because...<br>e. In conclusion...",
+                options: [
+                    "b - d - c - a - e",
+                    "d - c - a - b - e",
+                    "b - a - d - c - e",
+                    "a - b - c - d - e"
+                ],
+                correct: 0,
+                why_correct: "Đoạn văn bắt đầu bằng câu chủ đề giới thiệu chung (b) -> Đưa ra lý do giải thích luận điểm (d) -> Kết quả chi tiết (c) -> Bổ sung ưu điểm nhân viên (a) -> Câu kết luận đoạn có từ khóa hiệu lệnh 'In conclusion' (e).",
+                translation: "Thứ tự đoạn văn hoàn chỉnh là b - d - c - a - e.",
+                details: {"A": "Tuyệt vời", "B": "Thiếu câu chủ đề mở đoạn", "C": "Sắp xếp nhân viên trước cơ sở vật chất bị rời rạc", "D": "Trật tự bảng chữ cái không có tính kết nối lý luận"}
+            },
+
+            // Exercise 21
+            {
+                ex: "Exercise 21: Paragraph completion and order.",
+                question: "❶ Câu hỏi 1: Tìm trật tự điền vào chỗ trống cho đoạn văn về phòng triển lãm nghệ thuật (Art Gallery):",
+                options: [
+                    "b - a - c",
+                    "a - c - b",
+                    "c - b - a",
+                    "d - b - a"
+                ],
+                correct: 0,
+                why_correct: "Đoạn văn đang tả tranh vẽ của họa sĩ nên nối tiếp bằng câu (b) tả màu sắc 'colorful and interesting'. Tiếp theo câu (a) nhận xét không gian 'quiet and calm spot'. Cuối cùng câu (c) bổ sung thông tin sự kiện bên lề 'events and workshops'.",
+                translation: "Thứ tự lập luận hợp lý là b - a - c.",
+                details: {"A": "Hợp lý logic", "B": "Gây ngắt quãng mạch miêu tả tranh", "C": "Đảo lộn kết cấu", "D": "Không có câu d trong dữ liệu"}
+            },
+            {
+                ex: "Exercise 21: Paragraph completion and order.",
+                question: "❶ Câu hỏi 2: Chọn câu KẾT THÚC (END) đoạn văn trên phù hợp nhất:",
+                options: [
+                    "So, if you're ever in the area, you should definitely pay it a visit.",
+                    "The artists sometimes sell their work, which is a nice bonus.",
+                    "It's truly a place where art lovers can feel at home.",
+                    "I hope more people discover this hidden gem soon."
+                ],
+                correct: 0,
+                why_correct: "Một câu kết đoạn văn giới thiệu địa điểm xuất sắc thường đưa ra một lời khuyên hoặc lời mời gọi hành động thực tế trải nghiệm cho người đọc ('pay it a visit').",
+                translation: "Vì vậy, nếu bạn có dịp ghé qua khu vực này, bạn chắc chắn nên tới tham quan nơi đây.",
+                details: {"A": "Lời khuyên kết đoạn xuất sắc", "B": "Chỉ là chi tiết nhỏ", "C": "Mang tính khái quát quá mức", "D": "Thể hiện tâm tư cá nhân, không mang tính hành động"}
+            },
+            {
+                ex: "Exercise 21: Paragraph completion and order.",
+                question: "❷ Câu hỏi 1: Chọn CÂU CHỦ ĐỀ (TOPIC SENTENCE) phù hợp nhất để MỞ ĐẦU đoạn văn thứ hai:",
+                options: [
+                    "My neighborhood has many interesting features.",
+                    "Ho Chi Minh City is a very large and dynamic place.",
+                    "Living in a city has both advantages and disadvantages.",
+                    "There are many different types of neighborhoods in Vietnam."
+                ],
+                correct: 0,
+                why_correct: "Câu kết của đoạn văn ghi rõ 'I enjoy living here because...' chứng tỏ đoạn văn đang tập trung miêu tả các đặc điểm nội tại trong chính khu dân cư dân sinh của người nói ('My neighborhood').",
+                translation: "Khu dân cư của tôi có rất nhiều đặc điểm thú vị.",
+                details: {"A": "Chuẩn chủ đề", "B": "Quá vĩ mô phạm vi thành phố", "C": "Lệch hướng sang bài văn nghị luận nghị trình", "D": "Lạc đề so với đại từ chỉ định số ít của văn bản"}
+            },
+            {
+                ex: "Exercise 21: Paragraph completion and order.",
+                question: "❷ Câu hỏi 2: Sắp xếp các câu (a-c) còn lại thành đoạn văn logic:",
+                options: [
+                    "b - a - c",
+                    "a - b - c",
+                    "c - a - b",
+                    "a - c - b"
+                ],
+                correct: 0,
+                why_correct: "Sau câu chủ đề giới thiệu khu phố, câu (b) đi thẳng vào tiện ích cơ bản ăn uống mua sắm 'shops and restaurants'. Tiếp theo câu (a) mở rộng sang không gian công cộng 'also a nice park'. Cuối cùng câu (c) chốt bằng đặc trưng mật độ giao thông đường phố 'The streets are often full of motorbikes'.",
+                translation: "Thứ tự sắp xếp mạch lạc là b - a - c.",
+                details: {"A": "Diễn dịch hoàn hảo", "B": "Lỗi đưa công viên lên trước tiện ích thiết yếu", "C": "Tự nhiên tả xe máy đè lên mạch giới thiệu", "D": "Sai logic"}
+            }
+        ];
+
+        quizData.push(...extraData);
+
+        let questions = JSON.parse(JSON.stringify(quizData));
+        let userAnswers = {};
+
+        // Generate Theme Background Floating Elements
+        const icons = ['✨', '📚', '🖋️', '🏫', '🗺️', '🏙️', '🏡'];
+        const patternContainer = document.getElementById('patterns-container');
+        for (let i = 0; i < 20; i++) {
+            const el = document.createElement('div');
+            el.className = 'pattern-item';
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 95 + 'vw';
+            el.style.top = Math.random() * 95 + 'vh';
+            el.style.animationDelay = Math.random() * 5 + 's';
+            el.style.animationDuration = (7 + Math.random() * 5) + 's';
+            patternContainer.appendChild(el);
+        }
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            let currentEx = "";
+
+            questions.forEach((q, idx) => {
+                if (q.ex !== currentEx) {
+                    currentEx = q.ex;
+                    const exSec = document.createElement('div');
+                    exSec.className = 'exercise-section';
+                    exSec.innerHTML = `<h3 class="exercise-title">${currentEx}</h3>`;
+                    container.appendChild(exSec);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `card-${idx}`;
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `<strong>Câu hỏi ${idx + 1}:</strong> ${q.question}`;
+                card.appendChild(qText);
+
+                let mappedOptions = q.options.map((opt, oIdx) => {
+                    return { text: opt, isCorrect: oIdx === q.correct, letter: String.fromCharCode(65 + oIdx) };
+                });
+
+                mappedOptions = shuffle(mappedOptions);
+
+                const grid = document.createElement('div');
+                grid.className = 'options-grid';
+
+                mappedOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-option';
+                    btn.innerHTML = `<strong>${opt.letter}.</strong> ${opt.text}`;
+                    btn.onclick = () => checkAnswer(idx, btn, opt.isCorrect, q);
+                    grid.appendChild(btn);
+                });
+
+                card.appendChild(grid);
+
+                // 4-Step Pedagogy Framework Box
+                const exp = document.createElement('div');
+                exp.className = 'explanation-box';
+                exp.id = `exp-${idx}`;
+                exp.innerHTML = `
+                    <div class="exp-section">
+                        <div class="exp-title">🌐 Bước 1: Dịch nghĩa câu / Đoạn văn hoàn chỉnh</div>
+                        <div class="exp-content">${q.translation}</div>
+                    </div>
+                    <div class="exp-section">
+                        <div class="exp-title">📚 Bước 2: Phân tích ngữ pháp & Cấu trúc cốt lõi</div>
+                        <div class="exp-content">
+                            Vận dụng quy tắc chuyển đổi tính từ so sánh hơn và tính từ trái nghĩa hệ ngôn ngữ. Phân tích các liên từ liên kết văn bản logic như <i>because, so, however, in conclusion</i>.
+                        </div>
+                    </div>
+                    <div class="exp-section">
+                        <div class="exp-title">✅ Bước 3: Lý do phương án được chọn là đúng tuyệt đối</div>
+                        <div class="exp-content">${q.why_correct}</div>
+                    </div>
+                    <div class="exp-section">
+                        <div class="exp-title">❌ Bước 4: Khuyết điểm khiến các phương án còn lại sai</div>
+                        <div class="exp-content">${q.why_wrong || "Các phương án nhiễu vi phạm lỗi lộn xộn từ vựng, chia sai to be hoặc dính bẫy đảo ngược mệnh đề nguyên nhân - kết quả."}</div>
+                    </div>
+                `;
+                card.appendChild(exp);
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(qIdx, btn, isCorrect, originalQ) {
+            const card = document.getElementById(`card-${qIdx}`);
+            const buttons = card.querySelectorAll('.btn-option');
+            buttons.forEach(b => b.disabled = true);
+
+            userAnswers[qIdx] = isCorrect;
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playSound('correct');
+                celebrate();
+            } else {
+                btn.classList.add('wrong');
+                playSound('wrong');
+                buttons.forEach(b => {
+                    const origLetter = String.fromCharCode(65 + originalQ.correct);
+                    if (b.innerText.trim().startsWith(origLetter + ".")) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+
+            document.getElementById(`exp-${qIdx}`).style.display = 'block';
+        }
+
+        // Confetti Particle System
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let pieces = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function celebrate() {
+            const colors = ['#667eea', '#764ba2', '#38a169', '#ecc94b', '#e53e3e'];
+            for(let i=0; i<40; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    spX: Math.random() * 4 - 2,
+                    spY: Math.random() * 4 + 4,
+                    rot: Math.random() * 360,
+                    rotSp: Math.random() * 4 - 2
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            function drawConfetti() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                pieces.forEach((p, i) => {
+                    p.x += p.spX; p.y += p.spY; p.rot += p.rotSp;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+                    if(p.y > canvas.height) pieces.splice(i, 1);
+                });
+                requestAnimationFrame(drawConfetti);
+            }
+            requestAnimationFrame(drawConfetti);
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            questions.forEach((_, idx) => {
+                if (userAnswers[idx] === true) score++;
+            });
+
+            document.getElementById('score-display').innerText = `${score} / ${questions.length}`;
+            let advice = "";
+            const rate = score / questions.length;
+
+            if (rate === 1) {
+                advice = "Trực giác ngôn ngữ hoàn hảo! 🎉 Thầy/Cô cực kỳ tự hào về em. Em đã thành thục toàn bộ mảng ngữ pháp so sánh hơn và tư duy sắp xếp mạch văn logic chương trình nâng cao rồi đấy!";
+            } else if (rate >= 0.7) {
+                advice = "Kỹ năng làm bài rất tốt! 👍 Em chỉ sơ suất ở một vài câu viết lại câu đảo ngược chủ từ hoặc chọn nhầm trạng từ liên kết văn bản thôi. Đọc kỹ lại khung phân tích 4 bước để khắc phục hoàn toàn nhé.";
+            } else if (rate >= 0.4) {
+                advice = "Cố gắng lên học trò ơi! Hãy chú ý phân biệt tính từ ngắn (thêm -er) và tính từ dài (dùng more), đặc biệt là các trường hợp biến đổi bất quy tắc như bad -> worse, good -> better nhé!";
+            } else {
+                advice = "Đừng nản lòng em nhé! Đây là chuỗi bài tập ngữ pháp tổng hợp có độ phân hóa cao. Em hãy đọc chậm lại phần dịch nghĩa và cấu trúc cốt lõi ở các câu làm sai, sau đó F5 tải lại trang để luyện tập lại nha!";
+            }
+
+            document.getElementById('advice-display').innerText = advice;
+            const resCard = document.getElementById('result-card');
+            resCard.style.display = 'block';
+            resCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
